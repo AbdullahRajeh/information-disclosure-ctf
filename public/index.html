@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Corporate Employee Directory</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="top-bar">
+        <div class="top-left">
+            <span class="system-name">CorpDirectory v2.4</span>
+            <span class="divider">|</span>
+            <span class="location">Global Headquarters - NY Office</span>
+        </div>
+        <div class="top-right">
+            <span class="user-info">Sarah Chen (HR)</span>
+            <span class="session">Session: 14:32</span>
+        </div>
+    </div>
+    
+    <div class="container">
+        <nav class="nav-tabs">
+            <button class="tab-btn active">Employee Lookup</button>
+        </nav>
+        
+        <div class="content-area">
+            <div class="form-section">
+                <h2 class="section-title">Employee Contact Search</h2>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="search-input">Name / Employee ID / Department</label>
+                        <input 
+                            type="text" 
+                            id="search-input" 
+                            placeholder="Search by name, ID, or department"
+                            autocomplete="off"
+                        >
+                    </div>
+                    <div class="form-actions">
+                        <button id="search-btn" class="btn-primary">Search</button>
+                        <button id="clear-btn" class="btn-secondary">Clear</button>
+                    </div>
+                </div>
+            </div>
+
+                    <div class="sample-panel">
+                        <div class="section-title">Sample Contacts</div>
+                        <ul class="sample-list" id="sample-list">
+                            <li data-query="EMP-2847"><code>EMP-2847</code> — James Mitchell — Engineering</li>
+                            <li data-query="Rachel"><code>EMP-3912</code> — Rachel Thompson — Human Resources</li>
+                            <li data-query="Sales"><code>EMP-5634</code> — Marcus Rodriguez — Sales</li>
+                            <li data-query="EMP-0001"><code>EMP-0001</code> — System Administrator — IT Operations</li>
+                        </ul>
+                        <p class="sample-hint">Click any sample to auto-fill and search.</p>
+                    </div>
+            <div id="results-section" class="results-section hidden">
+                <h2 class="section-title">Search Results</h2>
+                <div class="table-container">
+                    <table class="patient-table">
+                        <thead>
+                            <tr>
+                                <th>Employee ID</th>
+                                <th>Full Name</th>
+                                <th>Department</th>
+                                <th>Status</th>
+                                <th>Action</th>
+                            </tr>
+                        </thead>
+                        <tbody id="employee-list">
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <div id="details-section" class="details-section hidden">
+                <div class="record-header">
+                    <h2 class="section-title">Employee Contact Information</h2>
+                    <button id="close-details" class="btn-close">× Close</button>
+                </div>
+                <div class="record-content">
+                    <pre id="details-output"></pre>
+                </div>
+            </div>
+
+            <div class="status-panel">
+                <div class="status-item">
+                    <span class="status-label">Directory Status:</span>
+                    <span class="status-value"><span class="indicator green"></span> Online</span>
+                </div>
+                <div class="status-item">
+                    <span class="status-label">Total Employees:</span>
+                    <span class="status-value">4 Records</span>
+                </div>
+                <div class="status-item">
+                    <span class="status-label">Last Sync:</span>
+                    <span class="status-value">2 min ago</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
